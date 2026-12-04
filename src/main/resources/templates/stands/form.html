@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>스탠드 입력</title><link rel="stylesheet" th:href="@{/catalog.css}"></head>
+<body><main><a th:href="@{/stands}">← 도감 목록</a>
+<header><h1 th:text="${standId == null ? '스탠드 등록' : '스탠드 수정'}"></h1></header>
+<form class="panel fields" method="post" enctype="multipart/form-data" th:action="@{${action}}">
+<p class="error" role="alert" th:if="${error != null}" th:text="${error}"></p>
+<label for="name">스탠드명</label><input id="name" name="name" th:value="${name}" required maxlength="80">
+<label for="userName">본체</label><input id="userName" name="userName" th:value="${userName}" required maxlength="80">
+<label for="storyPart">등장 부</label><select id="storyPart" name="storyPart" required>
+<option th:each="part : ${#numbers.sequence(3, 9)}" th:value="${part}" th:text="|${part}부|" th:selected="${part == storyPart}"></option></select>
+<label for="ability">능력 설명</label><textarea id="ability" name="ability" rows="5" th:text="${ability}" required maxlength="2000"></textarea>
+<div th:if="${imageFilename != null}" class="current-image">
+    <p>현재 이미지</p>
+    <img th:src="@{/stand-images/{filename}(filename=${imageFilename})}"
+         th:alt="|${name}의 현재 이미지|">
+</div>
+<label for="image" th:text="${imageFilename != null ? '이미지 교체 (선택)' : '스탠드 이미지 (선택)'}">스탠드 이미지 (선택)</label>
+<input id="image" type="file" name="image" accept="image/png,image/jpeg">
+<div class="actions"><button type="submit">저장</button><a th:href="@{/stands}">취소</a></div></form></main></body></html>

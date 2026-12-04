@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>죠죠 스탠드 도감</title><link rel="stylesheet" th:href="@{/catalog.css(v='card-layout-5')}"></head>
+<body><main><header><span class="label">개인 수집 기록</span><h1>죠죠 스탠드 도감</h1></header>
+<div class="bar"><h2>등록된 스탠드 <small th:text="${#lists.size(stands)}"></small></h2>
+<a class="button" th:href="@{/stands/new}">스탠드 등록</a></div>
+<p th:if="${#lists.isEmpty(stands)}">아직 등록된 스탠드가 없어. 첫 번째 스탠드를 등록해 봐.</p>
+<ul class="cards"><li th:each="stand : ${stands}"><a th:href="@{/stands/{id}(id=${stand.id})}">
+<img class="card-background" th:if="${stand.imageFilename != null}"
+     th:src="@{/stand-images/{filename}(filename=${stand.imageFilename})}"
+     alt="" loading="lazy">
+<span class="label" th:text="|${stand.storyPart}부|"></span>
+<strong th:text="${stand.name}"></strong>
+<span><span class="card-field-label">본체 이름</span> <span th:text="${stand.userName}"></span></span>
+<span class="card-ability"><span class="card-field-label">능력</span> <span th:text="${stand.ability}"></span></span>
+</a></li></ul></main></body></html>

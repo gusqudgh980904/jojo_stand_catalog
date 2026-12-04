@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>스탠드 상세</title><link rel="stylesheet" th:href="@{/catalog.css(v='detail-spacing-1')}"></head>
+<body><main><a th:href="@{/stands}">← 도감 목록</a>
+<header><span class="label" th:text="|${stand.storyPart}부|"></span><h1 th:text="${stand.name}"></h1>
+<p th:text="|본체 · ${stand.userName}|"></p></header>
+<section class="panel"><h2>능력</h2><p class="ability" th:text="${stand.ability}"></p></section>
+<img class="stand-detail-image" th:if="${stand.imageFilename != null}" th:src="@{/stand-images/{name}(name=${stand.imageFilename})}" th:alt="${stand.name}">
+<div class="actions"><a class="button" th:href="@{/stands/{id}/edit(id=${stand.id})}">수정</a>
+<form th:action="@{/stands/{id}/delete(id=${stand.id})}" method="post" onsubmit="return confirm('이 스탠드를 삭제할까요?');">
+<button type="submit">삭제</button></form></div></main></body></html>
